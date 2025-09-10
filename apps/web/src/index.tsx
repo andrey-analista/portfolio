@@ -1,0 +1,23 @@
+/* @refresh reload */
+import { render } from 'solid-js/web';
+import { Router } from '@solidjs/router';
+import App from './App';
+import './styles/globals.css';
+import Routes from './routes';
+
+const app = document.getElementById('app');
+
+if (import.meta.env.DEV && !(app instanceof HTMLElement)) {
+  throw new Error(
+    'Root element not found. Did you forget to add it to your index.html? Or maybe the id attribute got misspelled?',
+  );
+}
+
+render(
+  () => (
+    <Router root={App}>
+      <Routes />
+    </Router>
+  ),
+  app!
+);

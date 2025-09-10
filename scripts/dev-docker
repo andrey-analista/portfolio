@@ -1,0 +1,88 @@
+#!/bin/bash
+
+# Development Docker Script
+# Usage: ./scripts/dev-docker.sh [command]
+
+set -e
+
+COMMAND=${1:-help}
+ENVIRONMENT=${ANALISEOPS_ENV:-hml}
+IMAGE_TAG=${2:-latest}
+
+# Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+case $COMMAND in
+  "build")
+    echo -e "${BLUE}🔨 Building Docker image...${NC}"
+    docker build -t "${ENVIRONMENT}-portfolio-web:${IMAGE_TAG}" .
+    echo -e "${GREEN}✅ Build completed!${NC}"
+    ;;
+  
+  "run")
+    echo -e "${BLUE}🚀 Starting container...${NC}"
+    docker run -d --name "${ENVIRONMENT}-portfolio-web" -p 8080:80 "${ENVIRONMENT}-portfolio-web:${IMAGE_TAG}"
+    echo -e "${GREEN}✅ Container started at http://localhost:8080${NC}"
+    ;;
+  
+  "stop")
+    echo -e "${YELLOW}🛑 Stopping container...${NC}"
+    docker stop "${ENVIRONMENT}-portfolio-web" || true
+    docker rm "${ENVIRONMENT}-portfolio-web" || true
+    echo -e "${GREEN}✅ Container stopped${NC}"
+    ;;
+  
+  "logs")
+    echo -e "${BLUE}📋 Container logs:${NC}"
+    docker logs -f "${ENVIRONMENT}-portfolio-web"
+    ;;
+  
+  "shell")
+    echo -e "${BLUE}🐚 Opening shell in container...${NC}"
+    docker exec -it "${ENVIRONMENT}-portfolio-web" sh
+    ;;
+  
+  "compose-up")
+    echo -e "${BLUE}🐳 Starting with docker-compose...${NC}"
+    docker-compose up -d
+    echo -e "${GREEN}✅ Services started at http://localhost:8080${NC}"
+    ;;
+  
+  "compose-down")
+    echo -e "${YELLOW}🛑 Stopping docker-compose services...${NC}"
+    docker-compose down
+    echo -e "${GREEN}✅ Services stopped${NC}"
+    ;;
+  
+  "clean")
+    echo -e "${YELLOW}🧹 Cleaning up...${NC}"
+    docker stop "${ENVIRONMENT}-portfolio-web" || true
+    docker rm "${ENVIRONMENT}-portfolio-web" || true
+    docker rmi "${ENVIRONMENT}-portfolio-web":${IMAGE_TAG} || true
+    docker-compose down || true
+    echo -e "${GREEN}✅ Cleanup completed${NC}"
+    ;;
+  
+  "help"|*)
+    echo -e "${BLUE}Portfolio Docker Development Helper${NC}"
+    echo ""
+    echo -e "${YELLOW}Available commands:${NC}"
+    echo "  build        - Build Docker image"
+    echo "  run          - Run container (port 8080)"
+    echo "  stop         - Stop and remove container"
+    echo "  logs         - Show container logs"
+    echo "  shell        - Open shell in container"
+    echo "  compose-up   - Start with docker-compose"
+    echo "  compose-down - Stop docker-compose services"
+    echo "  clean        - Clean up all containers and images"
+    echo "  help         - Show this help"
+    echo ""
+    echo -e "${YELLOW}Examples:${NC}"
+    echo "  ./scripts/dev-docker.sh build"
+    echo "  ./scripts/dev-docker.sh compose-up"
+    ;;
+esac

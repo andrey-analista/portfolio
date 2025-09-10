@@ -1,0 +1,24 @@
+services:
+  portfolio-web:
+    build:
+      context: ./
+      dockerfile: ./Docker/Dockerfile
+      target: ${ANALISEOPS_ENV}
+    image: "andreyleiria/${ANALISEOPS_ENV}-portfolio-web:${IMAGE_TAG:-latest}"
+    container_name: portfolio-web
+    ports:
+      - "8080:81"
+    environment:
+      - NODE_ENV="${ANALISEOPS_ENV}"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:81/healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - analiseops-newtwork
+networks:
+  analiseops-network:
+    driver: bridge

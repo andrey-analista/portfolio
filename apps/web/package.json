@@ -1,0 +1,31 @@
+{
+  "name": "@portfolio/web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@solidjs/router": "^0.10.5",
+    "solid-js": "^1.8.11",
+    "@portfolio/ui": "workspace:*",
+    "@portfolio/utils": "workspace:*",
+    "@portfolio/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@solidjs/testing-library": "^0.8.5",
+    "@types/node": "^20.8.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0",
+    "vite-plugin-solid": "^2.8.0"
+  }
+}
